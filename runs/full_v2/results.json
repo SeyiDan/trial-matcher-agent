@@ -1,0 +1,258 @@
+{
+ "run_at": "2026-12-02 13:09",
+ "sample": {
+  "pairs": 300,
+  "topics": 25,
+  "per_label": 4,
+  "seed": 7,
+  "missing_trials_replaced": 0
+ },
+ "settings": {
+  "models": [
+   "haiku",
+   "sonnet"
+  ],
+  "effort": "medium",
+  "threshold": 0.8,
+  "prompt": "v2"
+ },
+ "systems": {
+  "haiku": {
+   "n": 300,
+   "accuracy": 0.69,
+   "macro_f1": 0.6919099806951258,
+   "failed": 0,
+   "per_class": {
+    "eligible": {
+     "precision": 0.6634615384615384,
+     "recall": 0.69,
+     "f1": 0.6764705882352942,
+     "support": 100
+    },
+    "excluded": {
+     "precision": 0.6095238095238096,
+     "recall": 0.64,
+     "f1": 0.624390243902439,
+     "support": 100
+    },
+    "not_relevant": {
+     "precision": 0.8131868131868132,
+     "recall": 0.74,
+     "f1": 0.774869109947644,
+     "support": 100
+    }
+   },
+   "confusion": {
+    "eligible": {
+     "eligible": 69,
+     "excluded": 27,
+     "not_relevant": 4,
+     "failed": 0
+    },
+    "excluded": {
+     "eligible": 23,
+     "excluded": 64,
+     "not_relevant": 13,
+     "failed": 0
+    },
+    "not_relevant": {
+     "eligible": 12,
+     "excluded": 14,
+     "not_relevant": 74,
+     "failed": 0
+    }
+   },
+   "ndcg@10": 0.9122784080566501,
+   "quote_verified_rate": 0.9915644171779141,
+   "quotes_total": 1304,
+   "cost_usd_total": 0.32023064,
+   "cost_usd_per_patient": 0.0128092256,
+   "latency_ms": {
+    "mean": 14727.420478329295,
+    "p50": 14128.778249956667,
+    "p95": 20251.246999949217
+   },
+   "tokens_in": 1006754,
+   "tokens_out": 391475
+  },
+  "sonnet": {
+   "n": 300,
+   "accuracy": 0.7133333333333334,
+   "macro_f1": 0.7147080989186252,
+   "failed": 0,
+   "per_class": {
+    "eligible": {
+     "precision": 0.7263157894736842,
+     "recall": 0.69,
+     "f1": 0.7076923076923077,
+     "support": 100
+    },
+    "excluded": {
+     "precision": 0.6238532110091743,
+     "recall": 0.68,
+     "f1": 0.6507177033492824,
+     "support": 100
+    },
+    "not_relevant": {
+     "precision": 0.8020833333333334,
+     "recall": 0.77,
+     "f1": 0.7857142857142857,
+     "support": 100
+    }
+   },
+   "confusion": {
+    "eligible": {
+     "eligible": 69,
+     "excluded": 30,
+     "not_relevant": 1,
+     "failed": 0
+    },
+    "excluded": {
+     "eligible": 14,
+     "excluded": 68,
+     "not_relevant": 18,
+     "failed": 0
+    },
+    "not_relevant": {
+     "eligible": 12,
+     "excluded": 11,
+     "not_relevant": 77,
+     "failed": 0
+    }
+   },
+   "ndcg@10": 0.9248861853230257,
+   "quote_verified_rate": 0.9992389649923896,
+   "quotes_total": 1314,
+   "cost_usd_total": 4.54849,
+   "cost_usd_per_patient": 0.1819396,
+   "latency_ms": {
+    "mean": 11500.102376670888,
+    "p50": 11038.069150003139,
+    "p95": 16936.21269997675
+   },
+   "tokens_in": 977325,
+   "tokens_out": 214033
+  },
+  "router (haiku->sonnet, t=0.8)": {
+   "n": 300,
+   "accuracy": 0.7133333333333334,
+   "macro_f1": 0.7144405159554682,
+   "failed": 0,
+   "per_class": {
+    "eligible": {
+     "precision": 0.7204301075268817,
+     "recall": 0.67,
+     "f1": 0.6943005181347149,
+     "support": 100
+    },
+    "excluded": {
+     "precision": 0.6272727272727273,
+     "recall": 0.69,
+     "f1": 0.6571428571428571,
+     "support": 100
+    },
+    "not_relevant": {
+     "precision": 0.8041237113402062,
+     "recall": 0.78,
+     "f1": 0.7918781725888325,
+     "support": 100
+    }
+   },
+   "confusion": {
+    "eligible": {
+     "eligible": 67,
+     "excluded": 31,
+     "not_relevant": 2,
+     "failed": 0
+    },
+    "excluded": {
+     "eligible": 14,
+     "excluded": 69,
+     "not_relevant": 17,
+     "failed": 0
+    },
+    "not_relevant": {
+     "eligible": 12,
+     "excluded": 10,
+     "not_relevant": 78,
+     "failed": 0
+    }
+   },
+   "ndcg@10": 0.9202991814567497,
+   "quote_verified_rate": 0.9961389961389961,
+   "quotes_total": 1295,
+   "cost_usd_total": 2.57850644,
+   "cost_usd_per_patient": 0.1031402576,
+   "latency_ms": {
+    "mean": 20479.35939866545,
+    "p50": 18485.36920006154,
+    "p95": 35873.16210009158
+   },
+   "tokens_in": 1443785,
+   "tokens_out": 512043,
+   "escalation_rate": 0.4633333333333333
+  }
+ },
+ "threshold_sweep": [
+  {
+   "threshold": 0.5,
+   "escalation_rate": 0.06333333333333334,
+   "accuracy": 0.7,
+   "macro_f1": 0.7017555640973084,
+   "cost_usd_per_patient": 0.0269461776
+  },
+  {
+   "threshold": 0.6,
+   "escalation_rate": 0.13666666666666666,
+   "accuracy": 0.6933333333333334,
+   "macro_f1": 0.6956018518518517,
+   "cost_usd_per_patient": 0.041165233600000004
+  },
+  {
+   "threshold": 0.7,
+   "escalation_rate": 0.31666666666666665,
+   "accuracy": 0.7066666666666667,
+   "macro_f1": 0.7083900667833755,
+   "cost_usd_per_patient": 0.0771960656
+  },
+  {
+   "threshold": 0.8,
+   "escalation_rate": 0.4633333333333333,
+   "accuracy": 0.7133333333333334,
+   "macro_f1": 0.7144405159554682,
+   "cost_usd_per_patient": 0.1031402576
+  },
+  {
+   "threshold": 0.85,
+   "escalation_rate": 0.5466666666666666,
+   "accuracy": 0.7133333333333334,
+   "macro_f1": 0.7149343178658661,
+   "cost_usd_per_patient": 0.1187913376
+  },
+  {
+   "threshold": 0.9,
+   "escalation_rate": 0.6666666666666666,
+   "accuracy": 0.7133333333333334,
+   "macro_f1": 0.7147080989186252,
+   "cost_usd_per_patient": 0.1398759456
+  },
+  {
+   "threshold": 0.95,
+   "escalation_rate": 0.8,
+   "accuracy": 0.7133333333333334,
+   "macro_f1": 0.7147080989186252,
+   "cost_usd_per_patient": 0.16310690560000002
+  },
+  {
+   "threshold": 1.01,
+   "escalation_rate": 1.0,
+   "accuracy": 0.7133333333333334,
+   "macro_f1": 0.7147080989186252,
+   "cost_usd_per_patient": 0.1947488256
+  }
+ ],
+ "baselines": {
+  "random_ndcg@10": 0.6674801115460101,
+  "bm25_ndcg@10": 0.6291631591662452
+ }
+}

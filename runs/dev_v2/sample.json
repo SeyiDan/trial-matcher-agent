@@ -1,0 +1,602 @@
+[
+ {
+  "topic_id": 23,
+  "nct_id": "NCT03628456",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT03488212",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT04571034",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT01094704",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT00346775",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT01845025",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT00971035",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT00452699",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT00361439",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT03694158",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT04467190",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 23,
+  "nct_id": "NCT00180661",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT03633279",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT03959085",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT01566292",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT00116753",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT03589196",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT00497939",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT00409357",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT00408954",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT00939120",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT01222650",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT03520673",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 24,
+  "nct_id": "NCT00270309",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT03894267",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT02708953",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT03732118",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT04812197",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT02464839",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT04673903",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT02688972",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT03411278",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT01433107",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT02860052",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT00750139",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 48,
+  "nct_id": "NCT04203342",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT00488124",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT03038763",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT04283682",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT02045784",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT02936024",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT00340652",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT02731989",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT00340665",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT02203318",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT04528381",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT01250613",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 50,
+  "nct_id": "NCT03291678",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT01722318",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT00078663",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT00381147",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT03366207",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT03535272",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT00401934",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT01042951",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT00709410",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT01823939",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT00230971",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT00128011",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 52,
+  "nct_id": "NCT00098384",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT01287130",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT01251900",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT00301730",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT02726113",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT00993356",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT01029275",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT01137682",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT00128232",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT03439709",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT03710499",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT00939523",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 56,
+  "nct_id": "NCT04844164",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT02502149",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT03048994",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT00877383",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT02883049",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT01618929",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT00069823",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT02047370",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT00546234",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT00603746",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT01392859",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT04542005",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 59,
+  "nct_id": "NCT00514787",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT00004205",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT00324714",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT03603197",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT03725059",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT00861705",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT00909909",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT03709134",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT04500262",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT00701584",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT03560102",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT03681418",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 61,
+  "nct_id": "NCT00365365",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT03373110",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT03025646",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT00824408",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT03101527",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT01312922",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT00559299",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT00000390",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT00855192",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT04315597",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT03106883",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT01359839",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 70,
+  "nct_id": "NCT00064467",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT01446276",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT01188096",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT02395510",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT03677349",
+  "label": "not_relevant"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT03956979",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT03664609",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT00361205",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT00053625",
+  "label": "excluded"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT01580787",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT02358876",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT04051125",
+  "label": "eligible"
+ },
+ {
+  "topic_id": 75,
+  "nct_id": "NCT02718560",
+  "label": "eligible"
+ }
+]

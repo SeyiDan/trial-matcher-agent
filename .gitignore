@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/cache/
+runs/traces/
+runs/*/trace.jsonl
+runs/*.log
+data/trec/
+runs/**/*.log
+*.egg-info/
