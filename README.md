@@ -1,4 +1,4 @@
-# Trial Matcher Agent
+# Clinical Trial Copilot
 
 An AI agent that reads a patient description, searches ClinicalTrials.gov, checks each candidate trial's eligibility criteria one by one, and returns ranked matches with the exact criteria it relied on. It is scored against **expert judgments from the TREC 2021 Clinical Trials track**, not labels I wrote.
 
