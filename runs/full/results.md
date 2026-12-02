@@ -1,12 +1,12 @@
 # Eval results
 
-Run: 2026-12-02 11:45. Sample: 300 (patient, trial) pairs from 25 TREC 2021 topics, 4 per expert label per topic, seed 7. 0 sampled trials no longer in ClinicalTrials.gov were replaced.
+Run: 2026-12-02 17:56. Sample: 300 (patient, trial) pairs from 25 TREC 2021 topics, 4 per expert label per topic, seed 7. 0 sampled trials no longer in ClinicalTrials.gov were replaced. Checker prompt: v1.
 
 | System | Accuracy | Macro-F1 | Eligible precision | Eligible recall | NDCG@10 | Quotes verified | Failed | Cost / patient (USD) | Latency p50 (s) |
 |---|---|---|---|---|---|---|---|---|---|
 | haiku | 0.690 | 0.692 | 0.750 | 0.660 | 0.912 | 99.6% | 0 | 0.0125 | 8.6 |
 | sonnet | 0.723 | 0.724 | 0.776 | 0.660 | 0.927 | 100.0% | 0 | 0.1705 | 7.0 |
-| router (haiku->sonnet, t=0.8) | 0.717 | 0.717 | 0.780 | 0.640 | 0.918 | 99.9% | 0 | 0.0955 | 9.8 |
+| router (haiku->sonnet, t=0.8) | 0.717 | 0.717 | 0.780 | 0.640 | 0.918 | 99.8% | 0 | 0.0955 | 9.8 |
 
 Baselines (ranking only): random NDCG@10 = 0.667, BM25 keyword NDCG@10 = 0.629. Random 3-class accuracy = 0.333.
 

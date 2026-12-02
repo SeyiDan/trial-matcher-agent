@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-02 11:45",
+ "run_at": "2026-12-02 17:56",
  "sample": {
   "pairs": 300,
   "topics": 25,
@@ -13,7 +13,8 @@
    "sonnet"
   ],
   "effort": "medium",
-  "threshold": 0.8
+  "threshold": 0.8,
+  "prompt": "v1"
  },
  "systems": {
   "haiku": {
@@ -62,7 +63,7 @@
     }
    },
    "ndcg@10": 0.9123375412040882,
-   "quote_verified_rate": 0.9963289280469897,
+   "quote_verified_rate": 0.9955947136563876,
    "quotes_total": 1362,
    "cost_usd_total": 0.31153853,
    "cost_usd_per_patient": 0.012461541199999999,
@@ -178,7 +179,7 @@
     }
    },
    "ndcg@10": 0.9184736069811632,
-   "quote_verified_rate": 0.999231950844854,
+   "quote_verified_rate": 0.9984639016897081,
    "quotes_total": 1302,
    "cost_usd_total": 2.38873443,
    "cost_usd_per_patient": 0.0955493772,

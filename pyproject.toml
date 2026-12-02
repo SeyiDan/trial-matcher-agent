@@ -1,5 +1,5 @@
 [project]
-name = "trial-matcher-agent"
+name = "clinical-trial-copilot"
 version = "0.1.0"
 description = "Agent that matches patients to clinical trials, evaluated against TREC 2021 expert judgments"
 requires-python = ">=3.11"

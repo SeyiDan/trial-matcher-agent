@@ -1,0 +1,8 @@
+{
+ "topics": 25,
+ "per_label": 4,
+ "seed": 7,
+ "effort": "medium",
+ "prompt": "v1",
+ "exclude_topics_from": ""
+}

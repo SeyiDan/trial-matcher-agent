@@ -268,3 +268,20 @@ def test_tracer_records_nesting_and_errors(tmp_path):
 def test_verify_quotes_accepts_quoted_trial_fields_but_not_patient_text():
     assert verify_quotes([{"quote": "Minimum age: 18 Years"}, {"quote": "Sex: ALL"}], TRIAL) == (2, 2)
     assert verify_quotes([{"quote": "58-year-old woman"}], TRIAL) == (0, 1)
+
+
+def test_verify_quotes_keeps_comparison_signs():
+    trial = parse_study({**STUDY, "protocolSection": {**STUDY["protocolSection"], "eligibilityModule": {
+        **STUDY["protocolSection"].get("eligibilityModule", {}),
+        "eligibilityCriteria": "Inclusion: Age &gt;= 18 years; HbA1c ≥ 7%. Exclusion: eGFR < 30"}}})
+    assert verify_quotes([{"quote": "Age >= 18 years"}], trial) == (1, 1)
+    assert verify_quotes([{"quote": "HbA1c >= 7%"}], trial) == (1, 1)   # "≥" and ">=" are the same sign
+    assert verify_quotes([{"quote": "Age <= 18 years"}], trial) == (0, 1)  # flipped sign no longer passes
+    assert verify_quotes([{"quote": "eGFR > 30"}], trial) == (0, 1)
+
+
+def test_verify_quotes_handles_escaped_signs_in_registry_text():
+    trial = parse_study({**STUDY, "protocolSection": {**STUDY["protocolSection"], "eligibilityModule": {
+        **STUDY["protocolSection"].get("eligibilityModule", {}),
+        "eligibilityCriteria": r"* Creatinine clearance \>= 45 ml/min (obtained =\< 14 days prior)"}}})
+    assert verify_quotes([{"quote": "Creatinine clearance >= 45 ml/min (obtained =< 14 days prior)"}], trial) == (1, 1)

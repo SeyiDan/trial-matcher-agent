@@ -222,18 +222,22 @@ async def run_agent(patient: str, *, orchestrator_model: str = "sonnet", max_che
         )
         tool_calls: list[str] = []
         result: Any = None
+        error: str | None = None
         with tracer.span("agent_run", run_id=run_id, orchestrator=orchestrator_model) as out:
-            async for msg in query(prompt=f"PATIENT DESCRIPTION:\n{patient}", options=opts):
-                if isinstance(msg, AssistantMessage):
-                    tool_calls += [b.name.split("__")[-1] for b in msg.content if isinstance(b, ToolUseBlock)]
-                elif isinstance(msg, ResultMessage):
-                    result = msg
-            final = (result.structured_output if result else None) or {"matches": [], "notes": "no output",
-                                                                        "conditions_identified": []}
+            try:
+                async for msg in query(prompt=f"PATIENT DESCRIPTION:\n{patient}", options=opts):
+                    if isinstance(msg, AssistantMessage):
+                        tool_calls += [b.name.split("__")[-1] for b in msg.content if isinstance(b, ToolUseBlock)]
+                    elif isinstance(msg, ResultMessage):
+                        result = msg
+            except Exception as exc:  # CLI/process failure: keep the checks already made and report the error
+                error = f"{type(exc).__name__}: {exc}"[:500]
+            final = (result.structured_output if result else None) or {
+                "matches": [], "notes": f"no output ({error})" if error else "no output", "conditions_identified": []}
             grounded = ground_matches(final, session.verdicts)
             out.update(tool_calls=tool_calls, checks_used=session.checks_used,
                        orchestrator_cost_usd=getattr(result, "total_cost_usd", None),
-                       turns=getattr(result, "num_turns", None), error=getattr(result, "is_error", None),
+                       turns=getattr(result, "num_turns", None), error=error or getattr(result, "is_error", None),
                        ctgov=ctgov.stats, dropped=grounded["ungrounded_dropped"])
         return {"run_id": run_id, "trace": str(tracer.path), "tool_calls": tool_calls,
                 "checks_used": session.checks_used, **grounded}

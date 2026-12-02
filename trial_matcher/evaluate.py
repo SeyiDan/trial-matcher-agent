@@ -60,9 +60,12 @@ async def run_model(model: str, pairs: list[Pair], topics: dict[int, str], trial
                     effort: str | None, prompt_version: str = "v1") -> dict[str, Verdict]:
     pred_path = out_dir / f"pred_{model}.jsonl"
     done: dict[str, Verdict] = {}
+    wanted = {_key(p) for p in pairs}
     if pred_path.exists():
         for line in pred_path.read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
+            if rec["key"] not in wanted:  # from a different sample; ignore rather than crash
+                continue
             if rec["verdict"].get("error") is None:  # failed calls get retried on resume
                 v = Verdict(**rec["verdict"])
                 # re-verify quotes so a change to the verifier applies to cached predictions too
@@ -179,6 +182,18 @@ def render_markdown(res: dict[str, Any]) -> str:
 async def main_async(args: argparse.Namespace) -> dict[str, Any]:
     out_dir = args.out
     out_dir.mkdir(parents=True, exist_ok=True)
+    # Cached predictions are reused on resume, so a folder must hold one configuration only.
+    settings = {"topics": args.topics, "per_label": args.per_label, "seed": args.seed, "effort": args.effort,
+                "prompt": args.prompt, "exclude_topics_from": str(args.exclude_topics_from or "")}
+    settings_path = out_dir / "run_settings.json"
+    if settings_path.exists():
+        previous = json.loads(settings_path.read_text(encoding="utf-8"))
+        changed = {k: (previous.get(k), v) for k, v in settings.items() if previous.get(k) != v}
+        if changed:
+            raise SystemExit(f"{out_dir} was created with different settings {changed}; "
+                             "use a new --out so old predictions are not reused.")
+    else:
+        settings_path.write_text(json.dumps(settings, indent=1), encoding="utf-8")
     topics, qrels = load_topics(), load_qrels()
     tracer = Tracer(out_dir / "trace.jsonl")
     backend = AgentSDKBackend()

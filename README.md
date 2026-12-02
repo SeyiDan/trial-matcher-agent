@@ -14,20 +14,20 @@ Before a treatment is approved it is tested in clinical trials, and every trial 
 
 | System | Agrees with experts (3-class accuracy) | Macro-F1 | NDCG@10 | Quotes verified | Cost per patient* |
 |---|---|---|---|---|---|
-| Random guess | 0.333 | - | 0.667 | - | - |
+| Random guess | 33.3% | - | 0.667 | - | - |
 | BM25 keyword ranking | - | - | 0.629 | - | - |
-| Claude Haiku 5.5 | 0.690 | 0.692 | 0.912 | 99.6% | $0.0125 |
-| Claude Sonnet 5.5 | 0.723 | 0.724 | 0.927 | 100.0% | $0.1705 |
-| **Router: Haiku, escalate to Sonnet below 0.8 confidence** | **0.717** | **0.717** | **0.918** | 99.9% | **$0.0955** |
+| Claude Haiku 5.5 | 69.0% | 0.692 | 0.912 | 99.6% | $0.0125 |
+| Claude Sonnet 5.5 | 72.3% | 0.724 | 0.927 | 100.0% | $0.1705 |
+| **Router: Haiku, escalate to Sonnet below 0.8 confidence** | **71.7%** | **0.717** | **0.918** | 99.8% | **$0.0955** |
 
 \*API-equivalent cost of the 12 eligibility checks per patient, as reported by the Claude Agent SDK.
 
 What the numbers say:
-- **Both models agree with the experts on 69–72% of pairs, against 33% for guessing.** With 300 pairs, each accuracy has a margin of about ±5 points (95%), so Haiku and Sonnet are not clearly separated.
+- **Both models agree with the experts on 69–72% of pairs, against 33% for guessing.** With 300 pairs, each accuracy has a margin of about ±5 points (95%), so Haiku and Sonnet are not clearly separated. A paired test on the same 300 pairs agrees: Sonnet alone was right on 19 pairs, Haiku alone on 9 (exact McNemar test, p = 0.09).
 - **Haiku costs 13.6× less than Sonnet** for 3.3 points lower accuracy.
-- **The router escalated 46% of pairs and closed most of that gap** (0.717 vs 0.723) at 56% of Sonnet's cost. The sweep in the full report shows the trade-off at other thresholds.
+- **The router escalated 46% of pairs and closed most of that gap** (71.7% vs 72.3%) at 56% of Sonnet's cost. The sweep in the full report shows the trade-off at other thresholds.
 - **Ranking beats both baselines clearly** (0.91–0.93 NDCG@10 vs 0.667 random). Keyword overlap scores *below* random here, because the trials experts judged for each patient were all retrieved for being topically similar; telling them apart takes reading the criteria.
-- **Quotes are real.** 99.6–100% of the criteria the models cited appear verbatim in the trial text. Haiku's 5 misses were joined fields, light paraphrases, or patient facts mixed into a quote.
+- **Quotes are checked, not invented.** 99.6–100% of the criteria the models cited appear in the trial text the model was shown. The match ignores case and punctuation but keeps comparison signs, so a quote that turns "≥" into "≤" fails. Haiku's 6 misses were joined fields, light paraphrases, patient facts mixed into a quote, and one garbled comparison sign. Two limits: a match shows the quote exists, not that the criterion was applied correctly, and 17% of Haiku's quotes and 13% of Sonnet's are 3 words or fewer (often a field such as "Sex: ALL"), which are easy to match.
 - **Main error: the models are stricter than the experts.** About a third of expert-*eligible* pairs were labeled *excluded* (29 of 100 for Haiku, 32 for Sonnet). This is the next thing to work on.
 - **Reliability:** 0 failed calls out of 600 in this run.
 
@@ -38,14 +38,14 @@ I tried to fix the "too strict" errors without touching the test set:
 1. **Separate dev set.** 120 pairs from 10 *other* TREC patients (`--exclude-topics-from runs/full/sample.json`).
 2. **Error analysis** (`scripts/error_analysis.py`). Of Sonnet's 13 eligible→excluded errors on dev, 6 were temporary obstacles: an asthma flare-up right now, a 5-month-old for a trial starting at 6 months, a vitamin D washout window. The model judged the patient's state today; the experts judged them as candidates. The other 7 were hard criteria the current trial text really does rule out (for example age 55 against a minimum of 65), likely outdated or lenient labels, so I left those alone.
 3. **One change (prompt v2):** temporary obstacles that resolve within about 3 months no longer mean *excluded*.
-4. **Dev looked good:** Haiku accuracy 0.692 → 0.750, Sonnet unchanged at 0.767, and recall for *eligible* up on both.
+4. **Dev looked good:** Haiku accuracy 69.2% → 75.0%, Sonnet unchanged at 76.7%, and recall for *eligible* up on both.
 5. **One run on the held-out test set:**
 
 | Test set, 300 pairs | Accuracy v1 → v2 | Eligible precision v1 → v2 | Eligible recall v1 → v2 |
 |---|---|---|---|
-| Haiku 5.5 | 0.690 → 0.690 | 0.750 → 0.663 | 0.660 → 0.690 |
-| Sonnet 5.5 | 0.723 → 0.713 | 0.776 → 0.726 | 0.660 → 0.690 |
-| Router (t=0.8) | 0.717 → 0.713 | 0.780 → 0.720 | 0.640 → 0.670 |
+| Haiku 5.5 | 69.0% → 69.0% | 75.0% → 66.3% | 66.0% → 69.0% |
+| Sonnet 5.5 | 72.3% → 71.3% | 77.6% → 72.6% | 66.0% → 69.0% |
+| Router (t=0.8) | 71.7% → 71.3% | 78.0% → 72.0% | 64.0% → 67.0% |
 
 **Result: no gain on the test set.** v2 finds a few more truly eligible patients, but it also calls more excluded patients eligible, and overall agreement does not improve. The dev gain came from a 10-patient sample and did not transfer. **v1 stays the default.** v2 is kept in `checker.PROMPTS` with both runs (`runs/dev_v1`, `runs/dev_v2`, `runs/full_v2`) so the result can be reproduced. Next idea, not yet tried: a larger dev set, and judging temporary obstacles per criterion instead of with a blanket rule.
 

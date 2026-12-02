@@ -10,6 +10,7 @@ moves up to the stronger model (Sonnet) when Haiku fails or reports low confiden
 
 from __future__ import annotations
 
+import html
 import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
@@ -87,13 +88,22 @@ def build_prompt(patient: str, trial: Trial) -> str:
     return f"PATIENT DESCRIPTION:\n{patient}\n\nTRIAL:\n{trial.to_prompt_text()}\n\nGive your judgment."
 
 
+_COMPARISONS = [("≥", " >= "), ("≤", " <= "), ("=>", " >= "), ("=<", " <= "), (">=", " >= "), ("<=", " <= ")]
+
+
 def _norm(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+    """Lowercase, unescape HTML, and drop punctuation, but keep comparison signs, so a quote that
+    flips "<" and ">" no longer matches. Each sign is spelled one way ("≥" and ">=" both become ">=")."""
+    text = html.unescape(text).replace("\\", "").lower()  # registry text escapes signs as "\>=" and "=\<"
+    for src, dst in _COMPARISONS:
+        text = text.replace(src, dst)
+    text = re.sub(r"(?<![<>])([<>])(?!=)", r" \1 ", text)  # lone < or >, as its own token
+    return re.sub(r"[^a-z0-9<>=]+", " ", text).strip()
 
 
 def verify_quotes(criteria: list[dict[str, Any]], trial: Trial) -> tuple[int, int]:
     """Count how many quoted criteria actually appear in the trial text the model was shown
-    (after normalizing case, punctuation and whitespace). Returns (found, total)."""
+    (after normalizing case, punctuation and whitespace; comparison signs are kept). Returns (found, total)."""
     haystack = _norm(trial.to_prompt_text())
     found = total = 0
     for c in criteria:
